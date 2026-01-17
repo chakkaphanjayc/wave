@@ -1,0 +1,11 @@
+This patch contains the Excel-style sortable/filterable headers implementation.
+
+Key changes needed:
+1. State variables for sort column/direction and filter menus (already added)
+2. handleSort function (already added)
+3. Simplified filter panel - just search bar and quick action buttons
+4. Replace table headers with sortable/filterable headers with icons
+5. Add filter dropdown menus for Category, Location, Status columns
+
+The changes transform the UI from having separate filter dropdowns above the table
+to Excel-style clickable headers with integrated sort arrows and filter icons.

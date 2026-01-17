@@ -1,0 +1,155 @@
+{
+  "categories": [
+    { "id": "c-coffee", "name": "Coffee" },
+    { "id": "c-tea", "name": "Tea" },
+    { "id": "c-snack", "name": "Snack" }
+  ],
+  "products": [
+    {
+      "id": "p-ame",
+      "categoryId": "c-coffee",
+      "name": "Americano",
+      "description": "Classic espresso with hot water",
+      "imageUrl": "/next.svg",
+      "basePrice": 60,
+      "options": [
+        {
+          "id": "size",
+          "name": "Size",
+          "required": true,
+          "values": [
+            { "id": "sm", "label": "Small", "priceDelta": 0 },
+            { "id": "md", "label": "Medium", "priceDelta": 10 },
+            { "id": "lg", "label": "Large", "priceDelta": 20 }
+          ]
+        },
+        {
+          "id": "sweet",
+          "name": "Sweetness Level",
+          "required": true,
+          "values": [
+            { "id": "0", "label": "0%", "priceDelta": 0 },
+            { "id": "50", "label": "50%", "priceDelta": 0 },
+            { "id": "100", "label": "100%", "priceDelta": 0 }
+          ]
+        },
+        {
+          "id": "temp",
+          "name": "Temperature",
+          "required": true,
+          "values": [
+            { "id": "hot", "label": "Hot", "priceDelta": 0 },
+            { "id": "iced", "label": "Iced", "priceDelta": 0 }
+          ]
+        },
+        {
+          "id": "shot",
+          "name": "Extra Espresso Shot",
+          "required": false,
+          "values": [
+            { "id": "none", "label": "None", "priceDelta": 0 },
+            { "id": "1", "label": "+1 Shot", "priceDelta": 20 },
+            { "id": "2", "label": "+2 Shots", "priceDelta": 40 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-lat",
+      "categoryId": "c-coffee",
+      "name": "Caffe Latte",
+      "description": "Smooth espresso with steamed milk",
+      "imageUrl": "/next.svg",
+      "basePrice": 75,
+      "options": [
+        {
+          "id": "size",
+          "name": "Size",
+          "required": true,
+          "values": [
+            { "id": "sm", "label": "Small", "priceDelta": 0 },
+            { "id": "md", "label": "Medium", "priceDelta": 10 },
+            { "id": "lg", "label": "Large", "priceDelta": 20 }
+          ]
+        },
+        {
+          "id": "sweet",
+          "name": "Sweetness Level",
+          "required": true,
+          "values": [
+            { "id": "0", "label": "0%", "priceDelta": 0 },
+            { "id": "50", "label": "50%", "priceDelta": 0 },
+            { "id": "100", "label": "100%", "priceDelta": 0 }
+          ]
+        },
+        {
+          "id": "temp",
+          "name": "Temperature",
+          "required": true,
+          "values": [
+            { "id": "hot", "label": "Hot", "priceDelta": 0 },
+            { "id": "iced", "label": "Iced", "priceDelta": 0 }
+          ]
+        },
+        {
+          "id": "milk",
+          "name": "Milk Type",
+          "required": false,
+          "values": [
+            { "id": "reg", "label": "Regular", "priceDelta": 0 },
+            { "id": "soy", "label": "Soy", "priceDelta": 10 },
+            { "id": "alm", "label": "Almond", "priceDelta": 15 },
+            { "id": "oat", "label": "Oat", "priceDelta": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-grn",
+      "categoryId": "c-tea",
+      "name": "Green Tea",
+      "description": "Refreshing premium green tea",
+      "imageUrl": "/next.svg",
+      "basePrice": 55,
+      "options": [
+        {
+          "id": "size",
+          "name": "Size",
+          "required": true,
+          "values": [
+            { "id": "sm", "label": "Small", "priceDelta": 0 },
+            { "id": "md", "label": "Medium", "priceDelta": 10 }
+          ]
+        },
+        {
+          "id": "sweet",
+          "name": "Sweetness Level",
+          "required": true,
+          "values": [
+            { "id": "0", "label": "0%", "priceDelta": 0 },
+            { "id": "50", "label": "50%", "priceDelta": 0 },
+            { "id": "100", "label": "100%", "priceDelta": 0 }
+          ]
+        },
+        {
+          "id": "temp",
+          "name": "Temperature",
+          "required": true,
+          "values": [
+            { "id": "hot", "label": "Hot", "priceDelta": 0 },
+            { "id": "iced", "label": "Iced", "priceDelta": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-brw",
+      "categoryId": "c-snack",
+      "name": "Brownie",
+      "description": "Rich chocolate brownie",
+      "imageUrl": "/next.svg",
+      "basePrice": 45,
+      "options": []
+    }
+  ]
+}

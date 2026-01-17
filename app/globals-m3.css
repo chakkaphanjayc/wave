@@ -1,0 +1,576 @@
+/**
+ * Material Design 3 - Ocean Wave Theme
+ * Author: JayC
+ * Date: 2026-01-14
+ * 
+ * A Google-style design system built on Material Design 3 principles
+ * with Ocean Wave branding. Emphasizes readability, accessibility,
+ * and performance.
+ * 
+ * @see https://m3.material.io
+ */
+
+@import "tailwindcss";
+
+/* ============================================
+   Material Design 3 Design Tokens
+   ============================================ */
+
+@theme {
+  /* === M3 Color System === */
+  
+  /* Primary (Ocean Blue) */
+  --color-primary: #0B6BA8;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #C9E6FF;
+  --color-on-primary-container: #001E2E;
+  
+  /* Secondary (Teal) */
+  --color-secondary: #4F6370;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #D2E5F5;
+  --color-on-secondary-container: #0B1D2A;
+  
+  /* Tertiary (Mint) */
+  --color-tertiary: #5F5C7D;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #E5DEFF;
+  --color-on-tertiary-container: #1B1736;
+  
+  /* Error */
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+  
+  /* Success (Custom) */
+  --color-success: #146C43;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #C6F6D5;
+  --color-on-success-container: #002106;
+  
+  /* Warning (Custom) */
+  --color-warning: #845B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFDEA3;
+  --color-on-warning-container: #2A1800;
+  
+  /* Surface & Background */
+  --color-surface: #FBFCFE;
+  --color-surface-dim: #D9E3EA;
+  --color-surface-bright: #FBFCFE;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F8FC;
+  --color-surface-container: #EDF1F6;
+  --color-surface-container-high: #E7ECF0;
+  --color-surface-container-highest: #E1E6EA;
+  --color-on-surface: #191C1E;
+  --color-on-surface-variant: #41484D;
+  
+  /* Inverse */
+  --color-inverse-surface: #2E3133;
+  --color-inverse-on-surface: #EFF1F3;
+  --color-inverse-primary: #8CCDFF;
+  
+  /* Outline */
+  --color-outline: #71787E;
+  --color-outline-variant: #C1C7CE;
+  
+  /* Scrim & Shadow */
+  --color-scrim: #000000;
+  --color-shadow: #000000;
+  
+  /* Legacy Ocean Wave Colors (for backward compatibility) */
+  --color-ocean-primary: var(--color-primary);
+  --color-ocean-light: #00a8e8;
+  --color-ocean-deep: #004d73;
+  --color-ocean-foam: var(--color-primary-container);
+  --color-wave-teal: var(--color-secondary);
+  --color-sand-light: #faf9f6;
+  
+  /* === M3 Typography Scale === */
+  
+  /* Display */
+  --font-display-large: 400 57px/64px var(--font-geist-sans);
+  --font-display-medium: 400 45px/52px var(--font-geist-sans);
+  --font-display-small: 400 36px/44px var(--font-geist-sans);
+  
+  /* Headline */
+  --font-headline-large: 400 32px/40px var(--font-geist-sans);
+  --font-headline-medium: 400 28px/36px var(--font-geist-sans);
+  --font-headline-small: 400 24px/32px var(--font-geist-sans);
+  
+  /* Title */
+  --font-title-large: 500 22px/28px var(--font-geist-sans);
+  --font-title-medium: 500 16px/24px var(--font-geist-sans);
+  --font-title-small: 500 14px/20px var(--font-geist-sans);
+  
+  /* Body */
+  --font-body-large: 400 16px/24px var(--font-geist-sans);
+  --font-body-medium: 400 14px/20px var(--font-geist-sans);
+  --font-body-small: 400 12px/16px var(--font-geist-sans);
+  
+  /* Label */
+  --font-label-large: 500 14px/20px var(--font-geist-sans);
+  --font-label-medium: 500 12px/16px var(--font-geist-sans);
+  --font-label-small: 500 11px/16px var(--font-geist-sans);
+  
+  /* === M3 Elevation (Shadows) === */
+  --elevation-0: none;
+  --elevation-1: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --elevation-2: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.3);
+  --elevation-4: 0px 6px 10px 4px rgba(0, 0, 0, 0.15), 0px 2px 3px rgba(0, 0, 0, 0.3);
+  --elevation-5: 0px 8px 12px 6px rgba(0, 0, 0, 0.15), 0px 4px 4px rgba(0, 0, 0, 0.3);
+  
+  /* === M3 Shape (Border Radius) === */
+  --shape-none: 0px;
+  --shape-extra-small: 4px;
+  --shape-small: 8px;
+  --shape-medium: 12px;
+  --shape-large: 16px;
+  --shape-extra-large: 28px;
+  --shape-full: 9999px;
+  
+  /* === M3 Spacing (8dp Grid) === */
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-14: 56px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  
+  /* === M3 Motion === */
+  --duration-short1: 50ms;
+  --duration-short2: 100ms;
+  --duration-short3: 150ms;
+  --duration-short4: 200ms;
+  --duration-medium1: 250ms;
+  --duration-medium2: 300ms;
+  --duration-medium3: 350ms;
+  --duration-medium4: 400ms;
+  --duration-long1: 450ms;
+  --duration-long2: 500ms;
+  
+  --easing-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
+  --easing-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+  --easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+  --easing-emphasized-accelerate: cubic-bezier(0.3, 0.0, 0.8, 0.15);
+  
+  /* === State Layer Opacity === */
+  --state-hover-opacity: 0.08;
+  --state-focus-opacity: 0.12;
+  --state-pressed-opacity: 0.12;
+  --state-dragged-opacity: 0.16;
+  --state-disabled-content-opacity: 0.38;
+  --state-disabled-container-opacity: 0.12;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1;
+  scroll-behavior: smooth;
+}
+
+body {
+  font: var(--font-body-large);
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   M3 Typography Classes
+   ============================================ */
+
+.text-display-large { font: var(--font-display-large); }
+.text-display-medium { font: var(--font-display-medium); }
+.text-display-small { font: var(--font-display-small); }
+
+.text-headline-large { font: var(--font-headline-large); }
+.text-headline-medium { font: var(--font-headline-medium); }
+.text-headline-small { font: var(--font-headline-small); }
+
+.text-title-large { font: var(--font-title-large); }
+.text-title-medium { font: var(--font-title-medium); }
+.text-title-small { font: var(--font-title-small); }
+
+.text-body-large { font: var(--font-body-large); }
+.text-body-medium { font: var(--font-body-medium); }
+.text-body-small { font: var(--font-body-small); }
+
+.text-label-large { font: var(--font-label-large); }
+.text-label-medium { font: var(--font-label-medium); }
+.text-label-small { font: var(--font-label-small); }
+
+/* ============================================
+   M3 Color Classes
+   ============================================ */
+
+/* Primary */
+.bg-primary { background-color: var(--color-primary); }
+.text-primary { color: var(--color-primary); }
+.bg-on-primary { background-color: var(--color-on-primary); }
+.text-on-primary { color: var(--color-on-primary); }
+.bg-primary-container { background-color: var(--color-primary-container); }
+.text-primary-container { color: var(--color-primary-container); }
+.bg-on-primary-container { background-color: var(--color-on-primary-container); }
+.text-on-primary-container { color: var(--color-on-primary-container); }
+
+/* Secondary */
+.bg-secondary { background-color: var(--color-secondary); }
+.text-secondary { color: var(--color-secondary); }
+.bg-on-secondary { background-color: var(--color-on-secondary); }
+.text-on-secondary { color: var(--color-on-secondary); }
+.bg-secondary-container { background-color: var(--color-secondary-container); }
+.text-secondary-container { color: var(--color-secondary-container); }
+.bg-on-secondary-container { background-color: var(--color-on-secondary-container); }
+.text-on-secondary-container { color: var(--color-on-secondary-container); }
+
+/* Tertiary */
+.bg-tertiary { background-color: var(--color-tertiary); }
+.text-tertiary { color: var(--color-tertiary); }
+.bg-tertiary-container { background-color: var(--color-tertiary-container); }
+.text-on-tertiary-container { color: var(--color-on-tertiary-container); }
+
+/* Error */
+.bg-error { background-color: var(--color-error); }
+.text-error { color: var(--color-error); }
+.bg-error-container { background-color: var(--color-error-container); }
+.text-on-error-container { color: var(--color-on-error-container); }
+
+/* Success */
+.bg-success { background-color: var(--color-success); }
+.text-success { color: var(--color-success); }
+.bg-success-container { background-color: var(--color-success-container); }
+.text-on-success-container { color: var(--color-on-success-container); }
+
+/* Warning */
+.bg-warning { background-color: var(--color-warning); }
+.text-warning { color: var(--color-warning); }
+.bg-warning-container { background-color: var(--color-warning-container); }
+.text-on-warning-container { color: var(--color-on-warning-container); }
+
+/* Surface */
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-dim { background-color: var(--color-surface-dim); }
+.bg-surface-bright { background-color: var(--color-surface-bright); }
+.bg-surface-container-lowest { background-color: var(--color-surface-container-lowest); }
+.bg-surface-container-low { background-color: var(--color-surface-container-low); }
+.bg-surface-containerLow { background-color: var(--color-surface-container-low); }
+.bg-surface-container { background-color: var(--color-surface-container); }
+.bg-surface-container-high { background-color: var(--color-surface-container-high); }
+.bg-surface-containerHigh { background-color: var(--color-surface-container-high); }
+.bg-surface-container-highest { background-color: var(--color-surface-container-highest); }
+.bg-surface-containerHighest { background-color: var(--color-surface-container-highest); }
+.text-on-surface { color: var(--color-on-surface); }
+.text-on-surface-variant { color: var(--color-on-surface-variant); }
+
+/* Outline */
+.border-outline { border-color: var(--color-outline); }
+.border-outline-variant { border-color: var(--color-outline-variant); }
+
+/* ============================================
+   M3 Elevation Classes
+   ============================================ */
+
+.shadow-elevation-0 { box-shadow: var(--elevation-0); }
+.shadow-elevation-1 { box-shadow: var(--elevation-1); }
+.shadow-elevation-2 { box-shadow: var(--elevation-2); }
+.shadow-elevation-3 { box-shadow: var(--elevation-3); }
+.shadow-elevation-4 { box-shadow: var(--elevation-4); }
+.shadow-elevation-5 { box-shadow: var(--elevation-5); }
+
+/* ============================================
+   M3 Shape Classes
+   ============================================ */
+
+.rounded-none { border-radius: var(--shape-none); }
+.rounded-xs { border-radius: var(--shape-extra-small); }
+.rounded-sm { border-radius: var(--shape-small); }
+.rounded-md { border-radius: var(--shape-medium); }
+.rounded-lg { border-radius: var(--shape-large); }
+.rounded-xl { border-radius: var(--shape-extra-large); }
+.rounded-full { border-radius: var(--shape-full); }
+
+/* ============================================
+   Focus & Interaction States
+   ============================================ */
+
+/* Focus Visible (WCAG AAA) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--shape-small);
+}
+
+/* Keyboard Focus Indicator */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+/* ============================================
+   M3 State Layers (Hover/Focus/Pressed)
+   ============================================ */
+
+.state-layer-primary:hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-primary);
+  opacity: var(--state-hover-opacity);
+  pointer-events: none;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+/* Container */
+.container-m3 {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-6);
+  padding-right: var(--spacing-6);
+}
+
+@media (min-width: 640px) {
+  .container-m3 {
+    padding-left: var(--spacing-8);
+    padding-right: var(--spacing-8);
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.02); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(11, 107, 168, 0.3), inset 0 0 5px rgba(11, 107, 168, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(11, 107, 168, 0.6), inset 0 0 10px rgba(11, 107, 168, 0.2); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* Animation Utility Classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s var(--easing-emphasized-decelerate);
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2s ease-in-out infinite;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-slide-down {
+  animation: slideInDown 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background-size: 1000px 100%;
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0, 0.66, 1);
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple 0.6s ease-out;
+}
+
+/* Duration Utility Classes */
+.duration-short1 { animation-duration: var(--motion-duration-short1); }
+.duration-short2 { animation-duration: var(--motion-duration-short2); }
+.duration-short3 { animation-duration: var(--motion-duration-short3); }
+.duration-short4 { animation-duration: var(--motion-duration-short4); }
+.duration-medium1 { animation-duration: var(--motion-duration-medium1); }
+.duration-medium2 { animation-duration: var(--motion-duration-medium2); }
+.duration-medium3 { animation-duration: var(--motion-duration-medium3); }
+.duration-medium4 { animation-duration: var(--motion-duration-medium4); }
+.duration-long1 { animation-duration: var(--motion-duration-long1); }
+.duration-long2 { animation-duration: var(--motion-duration-long2); }
+.duration-long3 { animation-duration: var(--motion-duration-long3); }
+.duration-long4 { animation-duration: var(--motion-duration-long4); }
+.duration-extraLong1 { animation-duration: var(--motion-duration-extraLong1); }
+.duration-extraLong2 { animation-duration: var(--motion-duration-extraLong2); }
+.duration-extraLong3 { animation-duration: var(--motion-duration-extraLong3); }
+.duration-extraLong4 { animation-duration: var(--motion-duration-extraLong4); }
+
+/* Easing Utility Classes */
+.ease-standard { animation-timing-function: var(--easing-standard); }
+.ease-standard-accelerate { animation-timing-function: var(--easing-standard-accelerate); }
+.ease-standard-decelerate { animation-timing-function: var(--easing-standard-decelerate); }
+.ease-emphasized { animation-timing-function: var(--easing-emphasized); }
+.ease-emphasized-accelerate { animation-timing-function: var(--easing-emphasized-accelerate); }
+.ease-emphasized-decelerate { animation-timing-function: var(--easing-emphasized-decelerate); }
+.ease-legacy { animation-timing-function: var(--easing-legacy); }
+.ease-legacy-accelerate { animation-timing-function: var(--easing-legacy-accelerate); }
+.ease-legacy-decelerate { animation-timing-function: var(--easing-legacy-decelerate); }
+
+/* Transition Effects */
+.transition-all {
+  transition: all 0.3s var(--easing-standard);
+}
+
+.transition-colors {
+  transition: background-color 0.3s var(--easing-standard), color 0.3s var(--easing-standard), border-color 0.3s var(--easing-standard);
+}
+
+.transition-transform {
+  transition: transform 0.3s var(--easing-standard);
+}
+
+.transition-opacity {
+  transition: opacity 0.3s var(--easing-standard);
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform 0.3s var(--easing-standard), box-shadow 0.3s var(--easing-standard);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 16px -4px rgba(0, 0, 0, 0.1);
+}
+
+.hover-scale {
+  transition: transform 0.3s var(--easing-standard);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s var(--easing-standard);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(11, 107, 168, 0.4);
+}
+
+/* ============================================
+   Legacy Support (for backward compatibility)
+   ============================================ */
+
+.bg-ocean-primary { background-color: var(--color-ocean-primary); }
+.text-ocean-primary { color: var(--color-ocean-primary); }
+.bg-ocean-foam { background-color: var(--color-ocean-foam); }
+.text-ocean-deep { color: var(--color-ocean-deep); }
+.bg-sand-light { background-color: var(--color-sand-light); }
+.bg-wave-teal { background-color: var(--color-wave-teal); }
